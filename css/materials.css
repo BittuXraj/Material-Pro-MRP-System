@@ -1,0 +1,542 @@
+
+/* MATERIAL MANAGEMENT PAGE */
+
+.material-page {
+    padding-top: 30px;
+}
+
+.material-stats {
+    margin-top: 25px;
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.material-table-panel {
+    margin-top: 25px;
+}
+
+.material-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.material-toolbar h3 {
+    font-size: 15px;
+}
+
+.material-toolbar p {
+    color: #929ba9;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.toolbar-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.toolbar-controls input,
+.toolbar-controls select {
+    border: 1px solid #e5e9ef;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 11px;
+    outline: none;
+    background: white;
+    color: #475467;
+}
+
+.toolbar-controls input:focus,
+.toolbar-controls select:focus,
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #6291ed;
+}
+
+.action-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 9px;
+}
+
+.edit-btn {
+    color: #2563eb;
+}
+
+.delete-btn {
+    color: #dc4545;
+}
+
+.stock-status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.stock-good {
+    background: #e9f8f0;
+    color: #159b62;
+}
+
+.stock-low {
+    background: #fff4e7;
+    color: #d97706;
+}
+
+.stock-out {
+    background: #ffeded;
+    color: #dc4545;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 35px;
+    color: #929ba9;
+    font-size: 12px;
+}
+
+.table-footer {
+    padding-top: 15px;
+    border-top: 1px solid #edf0f4;
+    color: #929ba9;
+    font-size: 11px;
+}
+
+/* MODAL */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .45);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 570px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.15);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 19px;
+}
+
+.modal-header p {
+    color: #929ba9;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.close-btn {
+    border: none;
+    background: transparent;
+    font-size: 26px;
+    color: #929ba9;
+    cursor: pointer;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 11px;
+    color: #475467;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    padding: 11px;
+    border: 1px solid #e5e9ef;
+    border-radius: 6px;
+    font-size: 12px;
+    outline: none;
+    background: white;
+    width: 100%;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.cancel-btn {
+    background: #f2f4f7;
+    color: #475467;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #172b4d;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s;
+    z-index: 200;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+@media (max-width: 900px) {
+    .material-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .toolbar-controls {
+        width: 100%;
+    }
+
+    .toolbar-controls input,
+    .toolbar-controls select {
+        min-width: 0;
+        flex: 1;
+    }
+}
+
+@media (max-width: 550px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .material-toolbar .toolbar-controls {
+        flex-direction: column;
+    }
+
+    .material-page .page-heading {
+        width: 100%;
+    }
+
+    .material-page .page-heading button {
+        width: 100%;
+    }
+
+    .modal {
+        padding: 18px;
+    }
+}
+
+
+/* ==================================
+   MATERIAL PRO - MODERN UI EFFECTS
+================================== */
+
+/* Smooth global interactions */
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button, a, input, select {
+    transition: all 0.25s ease;
+}
+
+/* Dashboard cards */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #2563eb,
+        #8b5cf6,
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    border-color: #c9d9ff;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.10);
+}
+
+.stat-card:hover::before {
+    left: 100%;
+}
+
+.stat-icon {
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.12) rotate(-5deg);
+}
+
+/* Modern buttons */
+
+.primary-btn {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #2563eb, #4f72ed);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.primary-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.35),
+        transparent
+    );
+    transform: skewX(-20deg);
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.30);
+}
+
+.primary-btn:hover::after {
+    left: 150%;
+    transition: left 0.65s ease;
+}
+
+.primary-btn:active {
+    transform: scale(0.96);
+}
+
+/* Sidebar interactions */
+
+.nav-link {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+.nav-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 3px;
+    border-radius: 5px;
+    background: #2563eb;
+    transform: scaleY(0);
+    transition: transform 0.25s ease;
+}
+
+.nav-link:hover {
+    padding-left: 18px;
+    background: #f0f5ff;
+}
+
+.nav-link:hover::before,
+.nav-link.active::before {
+    transform: scaleY(1);
+}
+
+.nav-link span {
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover span {
+    transform: scale(1.15);
+}
+
+/* Material table */
+
+tbody tr {
+    transition: background 0.25s ease;
+}
+
+tbody tr:hover {
+    background: #f5f8ff;
+}
+
+tbody td {
+    transition: color 0.2s ease;
+}
+
+.action-btn {
+    transition: transform 0.2s ease;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.edit-btn:hover {
+    color: #1746bd;
+}
+
+.delete-btn:hover {
+    color: #b91c1c;
+}
+
+/* Search and filter */
+
+.toolbar-controls input,
+.toolbar-controls select {
+    transition: all 0.25s ease;
+}
+
+.toolbar-controls input:focus,
+.toolbar-controls select:focus {
+    border-color: #6291ed;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.09);
+    transform: translateY(-1px);
+}
+
+/* Panels */
+
+.panel {
+    transition:
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.panel:hover {
+    border-color: #dce5f5;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.045);
+}
+
+/* Modal animation */
+
+.modal-overlay.show .modal {
+    animation: modalEnter 0.3s ease both;
+}
+
+@keyframes modalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Toast animation */
+
+.toast.show {
+    animation: toastEnter 0.35s ease both;
+}
+
+@keyframes toastEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page entrance */
+
+.material-page {
+    animation: pageEnter 0.5s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

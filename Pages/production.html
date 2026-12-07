@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Planning | Material Pro</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/materials.css">
+    <link rel="stylesheet" href="../css/production.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h2>Material Pro</h2>
+                <span>MANUFACTURING ERP</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="../Pages/materials.html" class="nav-link">
+                <span>▤</span> Materials
+            </a>
+
+            <a href="../Pages/inventory.html" class="nav-link">
+                <span>▣</span> Inventory
+            </a>
+
+            <a href="../Pages/products.html" class="nav-link">
+                <span>□</span> Products
+            </a>
+
+            <a href="../Pages/bom.html" class="nav-link">
+                <span>⊞</span> Bill of Materials
+            </a>
+
+            <div class="menu-label">PLANNING</div>
+
+            <a href="../Pages/production.html" class="nav-link active">
+                <span>⚙</span> Production Planning
+            </a>
+
+            <a href="../Pages/mrp-calculation.html" class="nav-link">
+                <span>⌁</span> MRP Calculation
+            </a>
+
+            <div class="menu-label">MANAGEMENT</div>
+
+            <a href="../Pages/suppliers.html" class="nav-link">
+                <span>♧</span> Suppliers
+            </a>
+
+            <a href="../Pages/purchase-orders.html" class="nav-link">
+                <span>▧</span> Purchase Orders
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">BR</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Production Planning</h2>
+                <p>Plan and manage your production orders.</p>
+            </div>
+
+            <button class="primary-btn" id="openModalBtn">
+                + New Production Order
+            </button>
+        </header>
+
+        <!-- Production Statistics -->
+        <section class="production-stats">
+
+            <div class="stat-card">
+                <span>Total Orders</span>
+                <h2 id="totalOrders">0</h2>
+                <small>All production orders</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Planned</span>
+                <h2 id="plannedOrders">0</h2>
+                <small>Waiting to start</small>
+            </div>
+
+            <div class="stat-card">
+                <span>In Progress</span>
+                <h2 id="inProgressOrders">0</h2>
+                <small>Currently running</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Completed</span>
+                <h2 id="completedOrders">0</h2>
+                <small>Finished orders</small>
+            </div>
+
+        </section>
+
+        <!-- Production Orders -->
+        <section class="production-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Production Orders</h3>
+                    <p>Track and update your manufacturing activities.</p>
+                </div>
+
+                <div class="production-filters">
+
+                    <input
+                        type="text"
+                        id="searchOrder"
+                        placeholder="Search order or product..."
+                    >
+
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="Planned">Planned</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="production-table">
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Start Date</th>
+                            <th>Due Date</th>
+                            <th>Material Check</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productionTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <h3>No production orders found</h3>
+                <p>Create your first production order to get started.</p>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- Production Order Modal -->
+<div class="modal-overlay" id="productionModal">
+
+    <div class="production-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Create Production Order</h2>
+                <p>Enter the details for your production plan.</p>
+            </div>
+
+            <button class="close-btn" id="closeModalBtn">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="productionForm">
+
+            <div class="form-group">
+                <label for="productSelect">Select Product</label>
+
+                <select id="productSelect" required>
+                    <option value="">Choose a product</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="productionQuantity">Production Quantity</label>
+
+                <input
+                    type="number"
+                    id="productionQuantity"
+                    min="1"
+                    step="1"
+                    placeholder="Enter quantity"
+                    required
+                >
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+
+                    <input
+                        type="date"
+                        id="startDate"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+
+                    <input
+                        type="date"
+                        id="dueDate"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="orderStatus">Order Status</label>
+
+                <select id="orderStatus">
+                    <option value="Planned">Planned</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div id="materialPreview" class="material-preview">
+                Select a product and quantity to check material requirements.
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelModalBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    id="saveOrderBtn"
+                >
+                    Create Order
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div id="productionToast" class="production-toast"></div>
+
+<script src="../js/app.js"></script>
+<script src="../js/production.js"></script>
+
+</body>
+</html>

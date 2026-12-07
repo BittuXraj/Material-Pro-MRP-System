@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Orders | Material Pro</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/materials.css">
+    <link rel="stylesheet" href="../css/purchase-orders.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h2>Material Pro</h2>
+                <span>MANUFACTURING ERP</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="../Pages/materials.html" class="nav-link"><span>▤</span> Materials</a>
+            <a href="../Pages/inventory.html" class="nav-link"><span>▣</span> Inventory</a>
+            <a href="../Pages/products.html" class="nav-link"><span>□</span> Products</a>
+            <a href="../Pages/bom.html" class="nav-link"><span>⊞</span> Bill of Materials</a>
+
+            <div class="menu-label">PLANNING</div>
+            <a href="../Pages/production.html" class="nav-link"><span>⚙</span> Production Planning</a>
+            <a href="../Pages/mrp-calculation.html" class="nav-link"><span>⌁</span> MRP Calculation</a>
+
+            <div class="menu-label">MANAGEMENT</div>
+            <a href="../Pages/suppliers.html" class="nav-link"><span>♧</span> Suppliers</a>
+            <a href="../Pages/purchase-orders.html" class="nav-link active"><span>▧</span> Purchase Orders</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">BR</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar po-topbar">
+            <div>
+                <h2>Purchase Orders</h2>
+                <p>Create and track material purchase orders.</p>
+            </div>
+
+            <button class="primary-btn" id="addPoBtn">
+                + Create Purchase Order
+            </button>
+        </header>
+
+        <section class="po-content">
+
+            <div class="po-stats">
+                <div class="po-stat-card">
+                    <span>Total Orders</span>
+                    <h2 id="totalPOs">0</h2>
+                    <small>All purchase orders</small>
+                </div>
+
+                <div class="po-stat-card">
+                    <span>Pending Orders</span>
+                    <h2 id="pendingPOs">0</h2>
+                    <small>Awaiting completion</small>
+                </div>
+
+                <div class="po-stat-card">
+                    <span>Received Orders</span>
+                    <h2 id="receivedPOs">0</h2>
+                    <small>Goods marked received</small>
+                </div>
+
+                <div class="po-stat-card">
+                    <span>Total Purchase Value</span>
+                    <h2 id="totalPOValue">₹0</h2>
+                    <small>Value of all orders</small>
+                </div>
+            </div>
+
+            <section class="po-panel">
+
+                <div class="po-panel-heading">
+                    <div>
+                        <h3>Purchase Order Register</h3>
+                        <p>Monitor supplier orders and delivery status.</p>
+                    </div>
+
+                    <div class="po-controls">
+                        <input
+                            type="text"
+                            id="poSearch"
+                            placeholder="Search PO, supplier or material..."
+                        >
+
+                        <select id="poStatusFilter">
+                            <option value="all">All Status</option>
+                            <option value="Draft">Draft</option>
+                            <option value="Ordered">Ordered</option>
+                            <option value="Partially Received">Partially Received</option>
+                            <option value="Received">Received</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+
+                        <button class="secondary-btn" id="exportPOBtn">
+                            Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="po-table">
+                        <thead>
+                            <tr>
+                                <th>PO Number</th>
+                                <th>Supplier</th>
+                                <th>Material</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total Amount</th>
+                                <th>Order Date</th>
+                                <th>Expected Delivery</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="poTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="po-empty" id="poEmpty">
+                    <h3>No purchase orders found</h3>
+                    <p>Create your first purchase order to get started.</p>
+                </div>
+
+            </section>
+        </section>
+
+    </main>
+</div>
+
+<!-- PURCHASE ORDER MODAL -->
+
+<div class="po-modal-overlay" id="poModal">
+
+    <div class="po-modal">
+
+        <div class="po-modal-header">
+            <div>
+                <h2 id="poModalTitle">Create Purchase Order</h2>
+                <p>Enter supplier and material purchase details.</p>
+            </div>
+
+            <button class="po-close-btn" id="closePoModal">&times;</button>
+        </div>
+
+        <form id="poForm">
+
+            <div class="po-form-grid">
+
+                <div class="po-form-group">
+                    <label for="poSupplier">Select Supplier *</label>
+                    <select id="poSupplier" required>
+                        <option value="">Choose supplier</option>
+                    </select>
+                </div>
+
+                <div class="po-form-group">
+                    <label for="poMaterial">Select Material *</label>
+                    <select id="poMaterial" required>
+                        <option value="">Choose material</option>
+                    </select>
+                </div>
+
+                <div class="po-form-group">
+                    <label for="poQuantity">Order Quantity *</label>
+                    <input type="number" id="poQuantity" min="1" step="1"
+                        placeholder="Enter quantity" required>
+                </div>
+
+                <div class="po-form-group">
+                    <label for="poUnitPrice">Unit Price (₹) *</label>
+                    <input type="number" id="poUnitPrice" min="0" step="0.01"
+                        placeholder="Enter price per unit" required>
+                </div>
+
+                <div class="po-form-group">
+                    <label for="poOrderDate">Order Date *</label>
+                    <input type="date" id="poOrderDate" required>
+                </div>
+
+                <div class="po-form-group">
+                    <label for="poDeliveryDate">Expected Delivery Date *</label>
+                    <input type="date" id="poDeliveryDate" required>
+                </div>
+
+                <div class="po-form-group">
+                    <label for="poStatus">Order Status</label>
+                    <select id="poStatus">
+                        <option value="Draft">Draft</option>
+                        <option value="Ordered">Ordered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="po-form-group">
+                    <label for="poReference">Supplier Reference (Optional)</label>
+                    <input type="text" id="poReference"
+                        placeholder="Enter supplier reference">
+                </div>
+
+                <div class="po-form-group full-width">
+                    <label for="poNotes">Notes</label>
+                    <textarea id="poNotes" rows="3"
+                        placeholder="Additional order instructions..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="po-total-preview">
+                <span>Calculated Order Total</span>
+                <strong id="poTotalPreview">₹0.00</strong>
+            </div>
+
+            <div class="po-modal-actions">
+                <button type="button" class="secondary-btn" id="cancelPoBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" id="savePoBtn">
+                    Create Purchase Order
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div class="po-toast" id="poToast"></div>
+
+<script src="../js/app.js"></script>
+<script src="../js/purchase-orders.js"></script>
+
+</body>
+</html>

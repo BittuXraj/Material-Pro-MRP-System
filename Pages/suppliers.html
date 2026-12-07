@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Management | Material Pro</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/materials.css">
+    <link rel="stylesheet" href="../css/suppliers.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h2>Material Pro</h2>
+                <span>MANUFACTURING ERP</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="../Pages/materials.html" class="nav-link"><span>▤</span> Materials</a>
+            <a href="../Pages/inventory.html" class="nav-link"><span>▣</span> Inventory</a>
+            <a href="../Pages/products.html" class="nav-link"><span>□</span> Products</a>
+            <a href="../Pages/bom.html" class="nav-link"><span>⊞</span> Bill of Materials</a>
+
+            <div class="menu-label">PLANNING</div>
+            <a href="../Pages/production.html" class="nav-link"><span>⚙</span> Production Planning</a>
+            <a href="../Pages/mrp-calculation.html" class="nav-link"><span>⌁</span> MRP Calculation</a>
+
+            <div class="menu-label">MANAGEMENT</div>
+            <a href="../Pages/suppliers.html" class="nav-link active"><span>♧</span> Suppliers</a>
+            <a href="../Pages/purchase-orders.html" class="nav-link"><span>▧</span> Purchase Orders</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">BR</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar supplier-topbar">
+            <div>
+                <h2>Supplier Management</h2>
+                <p>Manage your suppliers and vendor information.</p>
+            </div>
+
+            <button class="primary-btn" id="addSupplierBtn">
+                + Add Supplier
+            </button>
+        </header>
+
+        <section class="supplier-content">
+
+            <div class="supplier-stats">
+
+                <div class="supplier-stat-card">
+                    <span>Total Suppliers</span>
+                    <h2 id="totalSuppliers">0</h2>
+                    <small>All registered suppliers</small>
+                </div>
+
+                <div class="supplier-stat-card">
+                    <span>Active Suppliers</span>
+                    <h2 id="activeSuppliers">0</h2>
+                    <small>Currently available vendors</small>
+                </div>
+
+                <div class="supplier-stat-card">
+                    <span>Inactive Suppliers</span>
+                    <h2 id="inactiveSuppliers">0</h2>
+                    <small>Currently inactive vendors</small>
+                </div>
+
+            </div>
+
+            <section class="supplier-panel">
+
+                <div class="supplier-panel-heading">
+                    <div>
+                        <h3>All Suppliers</h3>
+                        <p>View and manage your registered vendors.</p>
+                    </div>
+
+                    <div class="supplier-controls">
+                        <input
+                            type="text"
+                            id="supplierSearch"
+                            placeholder="Search supplier..."
+                        >
+
+                        <select id="supplierStatusFilter">
+                            <option value="all">All Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="supplier-table">
+                        <thead>
+                            <tr>
+                                <th>Supplier ID</th>
+                                <th>Supplier Name</th>
+                                <th>Contact Person</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Lead Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="supplierTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="supplier-empty" id="supplierEmpty">
+                    <h3>No suppliers found</h3>
+                    <p>Add your first supplier to get started.</p>
+                </div>
+
+            </section>
+        </section>
+
+    </main>
+</div>
+
+<!-- ADD / EDIT SUPPLIER MODAL -->
+
+<div class="supplier-modal-overlay" id="supplierModal">
+
+    <div class="supplier-modal">
+
+        <div class="supplier-modal-header">
+            <div>
+                <h2 id="supplierModalTitle">Add New Supplier</h2>
+                <p>Enter supplier information below.</p>
+            </div>
+
+            <button class="supplier-close-btn" id="closeSupplierModal">
+                &times;
+            </button>
+        </div>
+
+        <form id="supplierForm">
+
+            <div class="supplier-form-grid">
+
+                <div class="supplier-form-group">
+                    <label for="supplierName">Supplier Name *</label>
+                    <input type="text" id="supplierName" required
+                        placeholder="e.g. ABC Electronics">
+                </div>
+
+                <div class="supplier-form-group">
+                    <label for="contactPerson">Contact Person *</label>
+                    <input type="text" id="contactPerson" required
+                        placeholder="Enter contact person's name">
+                </div>
+
+                <div class="supplier-form-group">
+                    <label for="supplierEmail">Email Address *</label>
+                    <input type="email" id="supplierEmail" required
+                        placeholder="supplier@example.com">
+                </div>
+
+                <div class="supplier-form-group">
+                    <label for="supplierPhone">Phone Number *</label>
+                    <input type="tel" id="supplierPhone" required
+                        pattern="[0-9+\-\s()]{7,20}"
+                        placeholder="Enter phone number">
+                </div>
+
+                <div class="supplier-form-group">
+                    <label for="leadTime">Delivery Lead Time (Days) *</label>
+                    <input type="number" id="leadTime" min="0" required
+                        placeholder="e.g. 5">
+                </div>
+
+                <div class="supplier-form-group">
+                    <label for="supplierStatus">Supplier Status</label>
+                    <select id="supplierStatus">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="supplier-form-group full-width">
+                    <label for="suppliedMaterials">Supplied Materials</label>
+                    <input type="text" id="suppliedMaterials"
+                        placeholder="e.g. RAM, SSD, Motherboard">
+                </div>
+
+                <div class="supplier-form-group full-width">
+                    <label for="supplierAddress">Address</label>
+                    <textarea id="supplierAddress" rows="3"
+                        placeholder="Enter complete supplier address"></textarea>
+                </div>
+
+            </div>
+
+            <div class="supplier-modal-actions">
+                <button type="button" class="secondary-btn" id="cancelSupplierBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" id="saveSupplierBtn">
+                    Save Supplier
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div class="supplier-toast" id="supplierToast"></div>
+
+<script src="../js/app.js"></script>
+<script src="../js/suppliers.js"></script>
+
+</body>
+</html>

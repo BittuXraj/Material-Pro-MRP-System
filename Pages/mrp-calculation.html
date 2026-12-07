@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRP Calculation | Material Pro</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/materials.css">
+    <link rel="stylesheet" href="../css/mrp.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h2>Material Pro</h2>
+                <span>MANUFACTURING ERP</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="../Pages/materials.html" class="nav-link"><span>▤</span> Materials</a>
+            <a href="../Pages/inventory.html" class="nav-link"><span>▣</span> Inventory</a>
+            <a href="../Pages/products.html" class="nav-link"><span>□</span> Products</a>
+            <a href="../Pages/bom.html" class="nav-link"><span>⊞</span> Bill of Materials</a>
+
+            <div class="menu-label">PLANNING</div>
+            <a href="../Pages/production.html" class="nav-link"><span>⚙</span> Production Planning</a>
+            <a href="../Pages/mrp-calculation.html" class="nav-link active"><span>⌁</span> MRP Calculation</a>
+
+            <div class="menu-label">MANAGEMENT</div>
+            <a href="../Pages/suppliers.html" class="nav-link"><span>♧</span> Suppliers</a>
+            <a href="../Pages/purchase-orders.html" class="nav-link"><span>▧</span> Purchase Orders</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">BR</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar mrp-topbar">
+            <div>
+                <h2>MRP Calculation</h2>
+                <p>Calculate material requirements from production orders.</p>
+            </div>
+
+            <button class="primary-btn" id="calculateMrpBtn">
+                Calculate MRP
+            </button>
+        </header>
+
+        <section class="mrp-content">
+
+            <div class="mrp-info">
+                <div>
+                    <h3>Material Requirements Overview</h3>
+                    <p>Review gross requirements, available stock and net shortages.</p>
+                </div>
+                <span id="lastCalculated">Not calculated yet</span>
+            </div>
+
+            <section class="mrp-stats">
+
+                <div class="mrp-stat-card">
+                    <span>Production Orders</span>
+                    <h2 id="totalMrpOrders">0</h2>
+                    <small>Active orders included</small>
+                </div>
+
+                <div class="mrp-stat-card">
+                    <span>Materials Required</span>
+                    <h2 id="totalMaterials">0</h2>
+                    <small>Unique materials</small>
+                </div>
+
+                <div class="mrp-stat-card">
+                    <span>Materials with Shortage</span>
+                    <h2 id="shortageMaterials">0</h2>
+                    <small>Need additional stock</small>
+                </div>
+
+                <div class="mrp-stat-card">
+                    <span>Total Net Shortage</span>
+                    <h2 id="totalShortage">0</h2>
+                    <small>Units to arrange</small>
+                </div>
+
+            </section>
+
+            <section class="mrp-panel">
+
+                <div class="mrp-panel-heading">
+                    <div>
+                        <h3>Material Requirements Report</h3>
+                        <p>Consolidated requirements across active production orders.</p>
+                    </div>
+
+                    <div class="mrp-controls">
+                        <input
+                            type="text"
+                            id="searchMaterial"
+                            placeholder="Search material..."
+                        >
+
+                        <select id="mrpFilter">
+                            <option value="all">All Materials</option>
+                            <option value="shortage">Shortage Only</option>
+                            <option value="available">Sufficient Stock</option>
+                        </select>
+
+                        <button class="secondary-btn" id="exportMrpBtn">
+                            Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="mrp-table">
+                        <thead>
+                            <tr>
+                                <th>Material ID</th>
+                                <th>Material Name</th>
+                                <th>Gross Requirement</th>
+                                <th>Available Stock</th>
+                                <th>Net Requirement</th>
+                                <th>Unit</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="mrpTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="mrp-empty" id="mrpEmpty">
+                    <h3>No MRP report available</h3>
+                    <p>Click Calculate MRP to generate material requirements.</p>
+                </div>
+
+            </section>
+
+            <section class="mrp-panel order-summary-panel">
+                <div class="mrp-panel-heading">
+                    <div>
+                        <h3>Production Orders Included</h3>
+                        <p>Only Planned and In Progress orders are included.</p>
+                    </div>
+                </div>
+
+                <div id="includedOrders" class="included-orders">
+                    No production orders included yet.
+                </div>
+            </section>
+
+            <div class="mrp-note">
+                <strong>Note:</strong> MRP calculation is a planning report.
+                It does not deduct stock, reserve inventory or automatically
+                create purchase orders.
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<div id="mrpToast" class="mrp-toast"></div>
+
+<script src="../js/app.js"></script>
+<script src="../js/mrp.js"></script>
+
+</body>
+</html>

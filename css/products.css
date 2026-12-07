@@ -1,0 +1,132 @@
+
+/* PRODUCT MANAGEMENT */
+
+.product-page {
+    animation: pageEnter .5s ease both;
+}
+
+.product-panel {
+    margin-top: 25px;
+}
+
+.product-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.product-toolbar h3 {
+    font-size: 15px;
+}
+
+.product-toolbar p {
+    font-size: 11px;
+    color: #929ba9;
+    margin-top: 6px;
+}
+
+.product-controls {
+    display: flex;
+    gap: 9px;
+}
+
+.product-controls input,
+.product-controls select {
+    padding: 10px 12px;
+    border: 1px solid #e5e9ef;
+    border-radius: 6px;
+    background: white;
+    color: #475467;
+    font-size: 11px;
+    outline: none;
+    min-width: 125px;
+}
+
+.product-controls input:focus,
+.product-controls select:focus {
+    border-color: #6291ed;
+    box-shadow: 0 0 0 4px rgba(37,99,235,.09);
+}
+
+.product-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.product-active {
+    background: #e9f8f0;
+    color: #159b62;
+}
+
+.product-inactive {
+    background: #fff4e7;
+    color: #d97706;
+}
+
+.product-price {
+    font-weight: 600;
+    color: #344054;
+}
+
+.product-action {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 10px;
+    transition: .2s;
+}
+
+.product-action:hover {
+    transform: translateY(-2px);
+}
+
+.product-edit {
+    color: #2563eb;
+}
+
+.product-delete {
+    color: #dc4545;
+}
+
+.product-controls input:hover,
+.product-controls select:hover {
+    border-color: #b8c8e5;
+}
+
+@media(max-width: 1000px) {
+    .product-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .product-controls {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .product-controls input {
+        flex: 1;
+    }
+}
+
+@media(max-width: 600px) {
+    .product-controls {
+        flex-direction: column;
+    }
+
+    .product-controls input,
+    .product-controls select {
+        width: 100%;
+    }
+
+    .product-page .page-heading button {
+        width: 100%;
+    }
+}

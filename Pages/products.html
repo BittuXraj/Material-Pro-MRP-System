@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Management | Material Pro</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/materials.css">
+    <link rel="stylesheet" href="../css/products.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h2>Material Pro</h2>
+                <span>MANUFACTURING ERP</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="../Pages/materials.html" class="nav-link"><span>▤</span> Materials</a>
+            <a href="../Pages/inventory.html" class="nav-link"><span>▣</span> Inventory</a>
+            <a href="../Pages/products.html" class="nav-link active"><span>□</span> Products</a>
+            <a href="../Pages/bom.html" class="nav-link"><span>⊞</span> Bill of Materials</a>
+
+            <div class="menu-label">PLANNING</div>
+            <a href="../Pages/production.html" class="nav-link"><span>⚙</span> Production Planning</a>
+            <a href="../Pages/mrp-calculation.html" class="nav-link"><span>⌁</span> MRP Calculation</a>
+
+            <div class="menu-label">MANAGEMENT</div>
+            <a href="../Pages/suppliers.html" class="nav-link"><span>♧</span> Suppliers</a>
+            <a href="../Pages/purchase-orders.html" class="nav-link"><span>▧</span> Purchase Orders</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">BR</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <button class="mobile-menu" id="menuToggle">☰</button>
+                <span class="breadcrumb">Workspace / Products</span>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                <span class="system-status">System Online</span>
+                <div class="avatar">BR</div>
+            </div>
+        </header>
+
+        <section class="dashboard product-page">
+
+            <!-- PAGE HEADER -->
+            <div class="page-heading">
+                <div>
+                    <h1>Product Management</h1>
+                    <p>Manage finished products and manufacturing details.</p>
+                </div>
+
+                <button class="primary-btn" id="addProductBtn">
+                    + Add New Product
+                </button>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Products</span>
+                        <span class="stat-icon blue">□</span>
+                    </div>
+                    <h2 id="totalProducts">0</h2>
+                    <p>Registered products</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Products</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2 id="activeProducts">0</h2>
+                    <p>Currently active</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Inactive Products</span>
+                        <span class="stat-icon orange">!</span>
+                    </div>
+                    <h2 id="inactiveProducts">0</h2>
+                    <p>Currently inactive</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Product Categories</span>
+                        <span class="stat-icon purple">▦</span>
+                    </div>
+                    <h2 id="totalCategories">0</h2>
+                    <p>Different categories</p>
+                </div>
+
+            </div>
+
+            <!-- PRODUCT TABLE -->
+            <div class="panel product-panel">
+
+                <div class="product-toolbar">
+                    <div>
+                        <h3>All Products</h3>
+                        <p>View and manage your finished product records.</p>
+                    </div>
+
+                    <div class="product-controls">
+                        <input type="search"
+                               id="productSearch"
+                               placeholder="Search products...">
+
+                        <select id="productCategoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Computers">Computers</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Hardware">Hardware</option>
+                        </select>
+
+                        <select id="productStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Unit</th>
+                                <th>Selling Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="productEmpty" class="empty-message" hidden>
+                    No products found.
+                </div>
+
+                <div class="table-footer" id="productRecordCount">
+                    Showing 0 products
+                </div>
+
+            </div>
+
+            <footer>
+                © 2026 Material Pro. Material Requirement Planning System.
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- ADD / EDIT PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="productModalTitle">Add New Product</h2>
+                <p>Enter your finished product information.</p>
+            </div>
+
+            <button class="close-btn" id="closeProductModal">×</button>
+        </div>
+
+        <form id="productForm">
+
+            <input type="hidden" id="originalProductId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="productId">Product ID</label>
+                    <input type="text" id="productId"
+                           placeholder="PRD-001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName"
+                           placeholder="Laptop Model A" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Category</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option>Electronics</option>
+                        <option>Computers</option>
+                        <option>Accessories</option>
+                        <option>Hardware</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="productUnit">Unit</label>
+                    <select id="productUnit" required>
+                        <option value="">Select Unit</option>
+                        <option>Pieces</option>
+                        <option>Boxes</option>
+                        <option>Sets</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Selling Price (₹)</label>
+                    <input type="number" id="productPrice"
+                           min="0" step="0.01"
+                           placeholder="45000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productStatus">Product Status</label>
+                    <select id="productStatus" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription"
+                              rows="3"
+                              placeholder="Enter product description..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn"
+                        id="cancelProductModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Product
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div id="productToast" class="toast"></div>
+
+<script src="../js/app.js"></script>
+<script src="../js/products.js"></script>
+
+</body>
+</html>
