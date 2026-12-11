@@ -1,9 +1,9 @@
 
 /* MATERIAL PRO - BILL OF MATERIALS */
 
-const BOM_API = "http://127.0.0.1:5000/api/bom/";
-const PRODUCTS_API = "http://127.0.0.1:5000/api/products/";
-const MATERIALS_API = "http://127.0.0.1:5000/api/materials/";
+const BOM_API = "http://sunny-stillness-production.up.railway.app/api/bom/";
+const PRODUCTS_API = "http://sunny-stillness-production.up.railway.app/api/products/";
+const MATERIALS_API = "http://sunny-stillness-production.up.railway.app/api/materials/";
 
 let products = [];
 let materials = [];

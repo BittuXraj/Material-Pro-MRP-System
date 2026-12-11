@@ -1,7 +1,7 @@
 
 /* MATERIAL PRO - PRODUCT MANAGEMENT */
 
-const PRODUCT_API = "http://127.0.0.1:5000/api/products/";
+const PRODUCT_API = "http://sunny-stillness-production.up.railway.app/api/products/";
 
 let products = [];
 

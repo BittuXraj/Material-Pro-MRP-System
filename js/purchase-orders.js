@@ -1,5 +1,5 @@
 
-const API = "http://127.0.0.1:5000/api/purchase-orders";
+const API = "http://sunny-stillness-production.up.railway.app/api/purchase-orders";
 
 let purchaseOrders = [];
 let suppliers = [];

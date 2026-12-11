@@ -1,5 +1,5 @@
 
-const DASHBOARD_API = "http://127.0.0.1:5000/api/dashboard/";
+const DASHBOARD_API = "http://sunny-stillness-production.up.railway.app/api/dashboard/";
 
 const dateElement = document.getElementById("currentDate");
 

@@ -1,5 +1,5 @@
 
-const SUPPLIER_API = "http://127.0.0.1:5000/api/suppliers/";
+const SUPPLIER_API = "http://sunny-stillness-production.up.railway.app/api/suppliers/";
 
 let suppliers = [];
 let editingSupplierId = null;

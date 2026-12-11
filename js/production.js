@@ -1,6 +1,6 @@
 
-const API = "http://127.0.0.1:5000/api/production/";
-const PRODUCTS_API = "http://127.0.0.1:5000/api/products/";
+const API = "http://sunny-stillness-production.up.railway.app/api/production/";
+const PRODUCTS_API = "http://sunny-stillness-production.up.railway.app/api/products/";
 
 let orders = [];
 let products = [];
