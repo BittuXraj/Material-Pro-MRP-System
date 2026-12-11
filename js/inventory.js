@@ -1,8 +1,8 @@
 
 /* MATERIAL PRO - INVENTORY MANAGEMENT */
 
-const MATERIAL_API = "http://sunny-stillness-production.up.railway.app/api/materials/";
-const MOVEMENT_API = "http://sunny-stillness-production.up.railway.app/api/inventory/movements";
+const MATERIAL_API = "https://sunny-stillness-production.up.railway.app/api/materials/";
+const MOVEMENT_API = "https://sunny-stillness-production.up.railway.app/api/inventory/movements";
 
 let materials = [];
 let movements = [];

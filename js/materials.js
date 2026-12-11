@@ -2,7 +2,7 @@
 // MATERIAL PRO - MATERIAL MANAGEMENT
 // Connected to Flask API + MySQL
 
-const API_URL = "http://sunny-stillness-production.up.railway.app/api/materials/";
+const API_URL = "https://sunny-stillness-production.up.railway.app/api/materials/";
 
 let materials = [];
 

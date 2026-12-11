@@ -1,5 +1,5 @@
 
-const API = "http://sunny-stillness-production.up.railway.app/api/purchase-orders";
+const API = "https://sunny-stillness-production.up.railway.app/api/purchase-orders";
 
 let purchaseOrders = [];
 let suppliers = [];

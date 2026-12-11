@@ -1,5 +1,5 @@
 
-const MRP_API = "http://sunny-stillness-production.up.railway.app/api/mrp/calculate";
+const MRP_API = "https://sunny-stillness-production.up.railway.app/api/mrp/calculate";
 
 let mrpResults = [];
 let includedProductionOrders = [];

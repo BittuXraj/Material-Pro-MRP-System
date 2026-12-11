@@ -1,6 +1,6 @@
 
-const API = "http://sunny-stillness-production.up.railway.app/api/production/";
-const PRODUCTS_API = "http://sunny-stillness-production.up.railway.app/api/products/";
+const API = "https://sunny-stillness-production.up.railway.app/api/production/";
+const PRODUCTS_API = "https://sunny-stillness-production.up.railway.app/api/products/";
 
 let orders = [];
 let products = [];

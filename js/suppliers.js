@@ -1,5 +1,5 @@
 
-const SUPPLIER_API = "http://sunny-stillness-production.up.railway.app/api/suppliers/";
+const SUPPLIER_API = "https://sunny-stillness-production.up.railway.app/api/suppliers/";
 
 let suppliers = [];
 let editingSupplierId = null;
