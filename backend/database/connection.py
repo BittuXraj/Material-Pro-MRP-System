@@ -11,7 +11,10 @@ def get_db_connection():
             user=Config.DB_USER,
             password=Config.DB_PASSWORD,
             database=Config.DB_NAME,
-            port=Config.DB_PORT
+            port=Config.DB_PORT,
+            ssl_ca=Config.DB_SSL_CA,
+            ssl_verify_cert=True,
+            ssl_verify_identity=True
         )
 
         return connection

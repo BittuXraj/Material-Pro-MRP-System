@@ -13,3 +13,8 @@ class Config:
     DB_PASSWORD = os.getenv("DB_PASSWORD")
     DB_NAME = os.getenv("DB_NAME", "material_pro")
     DB_PORT = int(os.getenv("DB_PORT", "3306"))
+
+DB_SSL_CA = os.getenv(
+    "DB_SSL_CA",
+    os.path.join(BASE_DIR, "isrgrootx1.pem")
+)
